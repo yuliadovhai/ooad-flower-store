@@ -1,24 +1,29 @@
 package ua.edu.ucu.apps.flowerstore.store;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A bucket of packs. TODO: implement. How should getPrice() get the price of each pack
- * without breaking the Law of Demeter?
+ * A bucket of packs. getPrice() asks each pack for its price (Law of Demeter: talk to your
+ * immediate friends) instead of reaching through it with pack.getFlower().getPrice().
  */
 public class FlowerBucket implements Item {
+    private final List<FlowerPack> packs = new ArrayList<>();
 
     public void add(FlowerPack pack) {
-        throw new UnsupportedOperationException("TODO");
+        if (pack == null) {
+            throw new IllegalArgumentException("pack must not be null");
+        }
+        packs.add(pack);
     }
 
     public List<FlowerPack> getPacks() {
-        throw new UnsupportedOperationException("TODO");
+        return List.copyOf(packs);
     }
 
     @Override
     public double getPrice() {
-        throw new UnsupportedOperationException("TODO");
+        return packs.stream().mapToDouble(FlowerPack::getPrice).sum();
     }
 
     @Override
